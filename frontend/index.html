@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="lo">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#1d4ed8" />
+  <title>ລະບົບລາຍຮັບ-ລາຍຈ່າຍ</title>
+
+  <!-- PWA -->
+  <link rel="manifest" href="/manifest.json" />
+  <link rel="apple-touch-icon" href="/icons/icon-192.png" />
+
+  <!-- ຟອນ Noto Sans Lao Looped -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Lao+Looped:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- ໄອຄອນ Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
+
+  <!-- ກຣາຟ Chart.js -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+
+  <link rel="stylesheet" href="/css/style.css" />
+</head>
+<body>
+
+  <!-- ================= ໜ້າເຂົ້າສູ່ລະບົບ ================= -->
+  <div id="login-screen" class="login-screen">
+    <div class="login-card">
+      <div class="login-brand">
+        <div class="login-logo"><i class="fa-solid fa-wallet"></i></div>
+        <h1>ລະບົບລາຍຮັບ-ລາຍຈ່າຍ</h1>
+        <p>ຈັດການການເງິນຂອງເຈົ້າຢ່າງເປັນລະບົບ</p>
+      </div>
+      <form id="login-form" class="login-form">
+        <div class="field">
+          <label>ຊື່ຜູ້ໃຊ້</label>
+          <div class="input-icon">
+            <i class="fa-solid fa-user"></i>
+            <input type="text" id="login-username" placeholder="ປ້ອນຊື່ຜູ້ໃຊ້" autocomplete="username" required />
+          </div>
+        </div>
+        <div class="field">
+          <label>ລະຫັດຜ່ານ</label>
+          <div class="input-icon">
+            <i class="fa-solid fa-lock"></i>
+            <input type="password" id="login-password" placeholder="ປ້ອນລະຫັດຜ່ານ" autocomplete="current-password" required />
+            <button type="button" class="toggle-pw" id="toggle-login-pw"><i class="fa-solid fa-eye"></i></button>
+          </div>
+        </div>
+        <div id="login-error" class="login-error"></div>
+        <button type="submit" class="btn btn-primary btn-block" id="login-btn">
+          <i class="fa-solid fa-right-to-bracket"></i> ເຂົ້າສູ່ລະບົບ
+        </button>
+      </form>
+      <p class="login-hint">ບັນຊີເລີ່ມຕົ້ນ: <strong>admin / admin123</strong></p>
+    </div>
+  </div>
+
+  <!-- ================= ໂຄງສ້າງແອັບຫຼັກ ================= -->
+  <div id="app-shell" class="app-shell" style="display:none;">
+
+    <!-- ແຖບເມນູຂ້າງ (Sidebar) -->
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-brand">
+        <div class="brand-logo"><i class="fa-solid fa-wallet"></i></div>
+        <span class="brand-text">ລາຍຮັບ-ລາຍຈ່າຍ</span>
+      </div>
+      <nav class="sidebar-nav" id="sidebar-nav"><!-- ສ້າງເມນູຈາກ JS --></nav>
+      <div class="sidebar-footer">
+        <button class="logout-btn" id="logout-btn">
+          <i class="fa-solid fa-arrow-right-from-bracket"></i> ອອກຈາກລະບົບ
+        </button>
+      </div>
+    </aside>
+
+    <!-- ພື້ນຫຼັງເມື່ອເປີດເມນູໃນມືຖື -->
+    <div class="sidebar-backdrop" id="sidebar-backdrop"></div>
+
+    <!-- ສ່ວນເນື້ອຫາ -->
+    <div class="main">
+      <header class="topbar">
+        <button class="icon-btn menu-toggle" id="menu-toggle"><i class="fa-solid fa-bars"></i></button>
+        <h2 class="page-title" id="page-title">ໜ້າຫຼັກ</h2>
+        <div class="topbar-user" id="topbar-user">
+          <div class="user-avatar" id="user-avatar">A</div>
+          <div class="user-meta">
+            <span class="user-name" id="user-name">—</span>
+            <span class="user-role" id="user-role">—</span>
+          </div>
+          <i class="fa-solid fa-chevron-down"></i>
+          <div class="user-dropdown" id="user-dropdown">
+            <button id="change-pw-btn"><i class="fa-solid fa-key"></i> ປ່ຽນລະຫັດຜ່ານ</button>
+            <button id="dropdown-logout"><i class="fa-solid fa-arrow-right-from-bracket"></i> ອອກຈາກລະບົບ</button>
+          </div>
+        </div>
+      </header>
+
+      <main class="content" id="content"><!-- ສ້າງເນື້ອຫາຈາກ JS --></main>
+    </div>
+  </div>
+
+  <!-- ກ່ອງ Modal ກາງ -->
+  <div class="modal-overlay" id="modal-overlay">
+    <div class="modal" id="modal">
+      <div class="modal-header">
+        <h3 id="modal-title">ຫົວຂໍ້</h3>
+        <button class="icon-btn" id="modal-close"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+      <div class="modal-body" id="modal-body"></div>
+    </div>
+  </div>
+
+  <!-- ກ່ອງແຈ້ງເຕືອນ (Toast) -->
+  <div class="toast-container" id="toast-container"></div>
+
+  <!-- ກ່ອງຢືນຢັນ -->
+  <div class="modal-overlay" id="confirm-overlay">
+    <div class="modal modal-sm">
+      <div class="modal-body confirm-body">
+        <div class="confirm-icon"><i class="fa-solid fa-triangle-exclamation"></i></div>
+        <p id="confirm-message">ຢືນຢັນການກະທຳນີ້ບໍ?</p>
+        <div class="confirm-actions">
+          <button class="btn btn-ghost" id="confirm-cancel">ຍົກເລີກ</button>
+          <button class="btn btn-danger" id="confirm-ok">ຢືນຢັນ</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Scripts -->
+  <script src="/js/config.js"></script>
+  <script src="/js/api.js"></script>
+  <script src="/js/ui.js"></script>
+  <script src="/js/pages/dashboard.js"></script>
+  <script src="/js/pages/transactions.js"></script>
+  <script src="/js/pages/categories.js"></script>
+  <script src="/js/pages/reports.js"></script>
+  <script src="/js/pages/users.js"></script>
+  <script src="/js/pages/budget.js"></script>
+  <script src="/js/pages/permissions.js"></script>
+  <script src="/js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,33 @@
+{
+  "name": "ລະບົບບັນທຶກລາຍຮັບ-ລາຍຈ່າຍ",
+  "short_name": "ລາຍຮັບ-ລາຍຈ່າຍ",
+  "description": "ລະບົບບັນທຶກ ແລະ ຈັດການລາຍຮັບ-ລາຍຈ່າຍ ສ່ວນບຸກຄົນ ແລະ ອົງກອນ",
+  "lang": "lo",
+  "dir": "ltr",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#f1f5f9",
+  "theme_color": "#1d4ed8",
+  "icons": [
+    {
+      "src": "/icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}
